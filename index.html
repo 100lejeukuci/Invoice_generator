@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator</title>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/html2canvas.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1 class="app-title">Invoice Generator</h1>
+
+<!-- EDITOR -->
+<div class="editor">
+  <h2>Your Info (From)</h2>
+  <div class="grid-2">
+    <div>
+      <label>Company / Name</label>
+      <input type="text" id="from-name" placeholder="John Doe LLC" value="John Doe LLC">
+    </div>
+    <div>
+      <label>Address Line 1</label>
+      <input type="text" id="from-addr1" placeholder="123 Example Street" value="123 Example Street">
+    </div>
+  </div>
+  <div class="grid-3">
+    <div>
+      <label>City</label>
+      <input type="text" id="from-city" placeholder="Anytown" value="Anytown">
+    </div>
+    <div>
+      <label>State</label>
+      <input type="text" id="from-state" placeholder="Anystate" value="Anystate">
+    </div>
+    <div>
+      <label>ZIP</label>
+      <input type="text" id="from-zip" placeholder="00000" value="00000">
+    </div>
+  </div>
+</div>
+
+<div class="editor">
+  <h2>Client Info (Invoice To)</h2>
+  <div class="grid-2">
+    <div>
+      <label>Client Name</label>
+      <input type="text" id="to-name" placeholder="Jane Doe Inc." value="Jane Doe Inc.">
+    </div>
+    <div>
+      <label>Address Line 1</label>
+      <input type="text" id="to-addr1" placeholder="456 Sample Avenue" value="456 Sample Avenue">
+    </div>
+  </div>
+  <div class="grid-3">
+    <div>
+      <label>City</label>
+      <input type="text" id="to-city" placeholder="Sampletown" value="Sampletown">
+    </div>
+    <div>
+      <label>State</label>
+      <input type="text" id="to-state" placeholder="Anystate" value="Anystate">
+    </div>
+    <div>
+      <label>ZIP</label>
+      <input type="text" id="to-zip" placeholder="00000" value="00000">
+    </div>
+  </div>
+</div>
+
+<div class="editor">
+  <h2>Invoice Details</h2>
+  <div class="grid-3">
+    <div>
+      <label>Invoice Number</label>
+      <input type="text" id="inv-number" placeholder="#0001" value="#0001">
+    </div>
+    <div>
+      <label>Date of Invoice</label>
+      <input type="date" id="inv-date" value="2026-01-01">
+    </div>
+    <div>
+      <label>Period (e.g. "From January 1st until January 31st")</label>
+      <input type="text" id="inv-period" placeholder="From January 1st until January 31st" value="From January 1st until January 31st">
+    </div>
+  </div>
+</div>
+
+<div class="editor">
+  <h2>Services</h2>
+  <div class="services-header">
+    <span>Description</span>
+    <span>Qty</span>
+    <span style="text-align:right">Unit Price ($)</span>
+    <span style="text-align:right">Total</span>
+    <span></span>
+  </div>
+  <div id="services-container">
+    <!-- rows injected by JS -->
+  </div>
+  <button class="btn-add" onclick="addService()">+ Add Service</button>
+
+  <button class="btn-export" onclick="exportPDF()">⬇ Export as PDF</button>
+</div>
+
+<!-- INVOICE PREVIEW -->
+<div id="invoice-preview">
+  <div class="invoice-wrap" id="invoice-doc">
+
+    <div class="inv-header">
+      <h1>INVOICE</h1>
+    </div>
+
+    <div class="inv-meta">
+      <div class="inv-meta-block">
+        <h3>From</h3>
+        <p id="p-from-name" style="font-weight:700; color:#1a3a5c;"></p>
+        <p id="p-from-addr"></p>
+      </div>
+      <div class="inv-meta-block">
+        <h3>Invoice To</h3>
+        <p id="p-to-name" style="font-weight:700; color:#1a3a5c;"></p>
+        <p id="p-to-addr"></p>
+      </div>
+      <div class="inv-meta-block right-align">
+        <h3>Invoice Number</h3>
+        <p class="inv-number" id="p-inv-number"></p>
+        <h3 style="margin-top:10px;">Date of Invoice</h3>
+        <p id="p-inv-date"></p>
+      </div>
+    </div>
+
+    <div class="inv-period" id="p-inv-period"></div>
+
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th style="width:50%">Description</th>
+          <th style="width:10%">QTY</th>
+          <th style="width:18%">Unit Price</th>
+          <th style="width:22%">Total</th>
+        </tr>
+      </thead>
+      <tbody id="inv-table-body"></tbody>
+    </table>
+
+    <div class="inv-totals">
+      <div class="inv-totals-box">
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <span id="p-subtotal">$0.00</span>
+        </div>
+        <div class="totals-row">
+          <span>Total Due</span>
+          <span id="p-total">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="inv-footer">
+      <p><span id="p-footer-name"></span> &mdash; Invoice <span id="p-footer-num"></span></p>
+      <p id="p-footer-date"></p>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
